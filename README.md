@@ -4,6 +4,12 @@
 [![License](https://img.shields.io/badge/license-MIT-236458)](LICENSE)
 [![Upstream](https://img.shields.io/badge/inference-Kestrel%20RISC--V-24475a)](https://github.com/m13253246268-ship-it/Kestrel-RISC-V)
 
+## K1 全画面单目深度 · DA V2 Small
+
+[部署与复测](depth/README.md) · [转换与内核](depth/kernel/tools/depth/DAV2.md) · [实测记录](depth/benchmarks/) · [下载 K1 离线包](https://github.com/RickSanchezC5163/kestrel-k1-gimbal/releases/tag/k1-dav2-q8-v0.1.0)
+
+红隼直接读取 VQF v4，在 K1 上完成编码和深度解码。616×462 全画面、四线程，两张图各跑三轮，红隼 Q8 的前向中位数为 **4.57 秒**，同源 ONNX UINT8 CPU 为 **14.84 秒**。额外量化注意力两次乘积可降至 3.16 秒，伴随更大的输出偏差。当前适合核对静态画质，尚未达到实时目标。摄像头采集帧率单独统计。
+
 ![瓶子检测中心偏右 58.55 像素、偏下 12.20 像素。按实机标定矩阵计算，第一步水平修正 −7°、俯仰修正 −0.32°。](docs/servo.svg)
 
 **让一台固定位置的相机主动寻找物品，再转向需要复查的角落。** 这是与[红隼 Kestrel-RISC-V](https://github.com/m13253246268-ship-it/Kestrel-RISC-V) 联动的端侧应用。SpacemiT K1 负责采集和推理，C30D 控制两轴舵机。演示中，云台寻找桌上的瓶子或杯子，跟随目标移动，还能在指定位置复核插板指示灯。

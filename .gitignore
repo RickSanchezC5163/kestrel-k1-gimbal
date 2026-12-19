@@ -34,3 +34,6 @@ __pycache__/
 .DS_Store
 .vscode/
 .idea/
+
+depth/kernel/build-depth/
+depth/models/*.so
