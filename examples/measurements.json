@@ -1,0 +1,154 @@
+{
+  "date": "2026-11-27",
+  "board": "SpacemiT K1 MUSE-Pi-Pro (16 GB)",
+  "fixed_input": {
+    "detector": "YOLOv8n",
+    "input_shape": [
+      1,
+      3,
+      320,
+      320
+    ],
+    "input_tensor_sequence_sha256": "99cc0e587d45dd523d22f8d48d0a1383bee5ac95c03bad5f0a1db54edc2aa1ff",
+    "models": {
+      "official": {
+        "format": "ONNX FP32 interface",
+        "sha256": "ee2481d5285081f22aa6df85a5b36684e6d0e23e9eba06c6a463891a2d5ed6de",
+        "runtime": [
+          "SpaceMITExecutionProvider",
+          "CPUExecutionProvider"
+        ]
+      },
+      "kestrel": {
+        "format": "VQF Q8",
+        "sha256": "02d4649ea6a1c15f0676a9c1cf4ffcd733431b1a52d06682739efb342ac025c0",
+        "runtime": [
+          "Kestrel C runtime"
+        ]
+      }
+    },
+    "runs_in_order": [
+      {
+        "round": 1,
+        "engine": "official",
+        "frames": 83,
+        "total_s": 32.778525881,
+        "forward_s": 30.599831264,
+        "process_cpu_s": 140.203544523,
+        "max_sampled_rss_mib": 272.23828125,
+        "process_threads": 8
+      },
+      {
+        "round": 1,
+        "engine": "kestrel",
+        "frames": 83,
+        "total_s": 13.744628238,
+        "forward_s": 11.928432553,
+        "process_cpu_s": 24.667948458,
+        "max_sampled_rss_mib": 218.14453125,
+        "process_threads": 4
+      },
+      {
+        "round": 2,
+        "engine": "kestrel",
+        "frames": 83,
+        "total_s": 13.98111156,
+        "forward_s": 12.111243484,
+        "process_cpu_s": 25.565633702,
+        "max_sampled_rss_mib": 217.4140625,
+        "process_threads": 4
+      },
+      {
+        "round": 2,
+        "engine": "official",
+        "frames": 83,
+        "total_s": 34.761151915,
+        "forward_s": 32.583302909,
+        "process_cpu_s": 144.77893345,
+        "max_sampled_rss_mib": 270.984375,
+        "process_threads": 8
+      },
+      {
+        "round": 3,
+        "engine": "official",
+        "frames": 83,
+        "total_s": 34.727664892,
+        "forward_s": 32.45424397,
+        "process_cpu_s": 146.82822722,
+        "max_sampled_rss_mib": 271.25,
+        "process_threads": 8
+      },
+      {
+        "round": 3,
+        "engine": "kestrel",
+        "frames": 83,
+        "total_s": 15.485450524,
+        "forward_s": 13.451372228,
+        "process_cpu_s": 25.374219143,
+        "max_sampled_rss_mib": 217.84375,
+        "process_threads": 4
+      }
+    ]
+  },
+  "replay": {
+    "camera_frames": 2044,
+    "last_pts_s": 68.393,
+    "runs": {
+      "official": {
+        "completed": 63,
+        "last_completed_s": 68.67915
+      },
+      "kestrel": {
+        "completed": 208,
+        "last_completed_s": 68.412287
+      }
+    }
+  },
+  "light_review": {
+    "request": {
+      "temperature": 0,
+      "max_tokens": 6,
+      "text": "只答一个字母。图中是否为插板？A 插板上可见发亮红色指示灯；B 看清插板但未见灯光；C 看不清。红色接口或插头不等于亮灯"
+    },
+    "checks": [
+      {
+        "template_match": 0.97,
+        "red_cluster_pixels": 10,
+        "red": true
+      },
+      {
+        "template_match": 0.969,
+        "red_cluster_pixels": 9,
+        "red": true
+      },
+      {
+        "template_match": 0.968,
+        "red_cluster_pixels": 8,
+        "red": true
+      }
+    ],
+    "runs": {
+      "official": {
+        "model": "Qwen3VL-2B-Instruct-Q4_K_M.gguf",
+        "message": {
+          "role": "assistant",
+          "content": "A"
+        },
+        "prompt_tokens": 85,
+        "completion_tokens": 2,
+        "http_s": 31.121211
+      },
+      "kestrel": {
+        "model": "Qwen3-VL-2B",
+        "message": {
+          "role": "assistant",
+          "content": "A"
+        },
+        "prompt_tokens": 109,
+        "completion_tokens": 1,
+        "http_s": 26.319368
+      }
+    },
+    "system_notice": "插板可见红色指示灯，疑似仍通电，请人工确认。"
+  }
+}
